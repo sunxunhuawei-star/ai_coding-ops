@@ -406,6 +406,33 @@
       font-size: 20px;
     }
 
+    .tab-panel .grid > .metric-row,
+    .tab-panel .metric-row.compact,
+    .compact-metrics .grid > .metric-row,
+    .compact-metrics .metric-row {
+      padding: 8px 10px;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .tab-panel .metric-row strong,
+    .compact-metrics .metric-row strong {
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .tab-panel .metric-row p,
+    .compact-metrics .metric-row p {
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .tab-panel .metric-number,
+    .compact-metrics .metric-number {
+      font-size: 18px;
+    }
+
     .trend {
       height: 74px;
       padding: 10px;
@@ -430,6 +457,128 @@
       border-right: 3px solid var(--blue);
       transform: skewX(-28deg);
       border-radius: 0 0 8px 0;
+    }
+
+    .experience-kpi-groups {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .kpi-group {
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .kpi-group-title {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .combo-chart {
+      min-height: 158px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(to top, rgba(37, 99, 235, .08) 1px, transparent 1px) 0 0 / 100% 34px,
+        var(--panel-soft);
+    }
+
+    .chart-heading {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+
+    .combo-chart-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .combo-plot {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .combo-y-axis {
+      display: grid;
+      align-content: space-between;
+      height: 118px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .combo-bars {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      align-items: end;
+      gap: 10px;
+      height: 118px;
+      position: relative;
+      padding: 18px 0 18px;
+      border-left: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .combo-bars:after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 30%;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal), var(--blue), var(--amber));
+      transform: rotate(-8deg);
+      transform-origin: center;
+    }
+
+    .combo-bar {
+      display: grid;
+      align-items: end;
+      justify-items: center;
+      height: 100%;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .combo-bar em {
+      margin-bottom: 4px;
+      color: var(--text);
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .combo-bar i {
+      display: block;
+      width: 100%;
+      max-width: 26px;
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      box-shadow: inset 0 -8px 0 rgba(15, 118, 110, .18);
+    }
+
+    .full-row-detail {
+      margin-top: 14px;
+    }
+
+    .chart-single-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin-bottom: 14px;
     }
 
     .tabs {
@@ -644,14 +793,14 @@
       }
       .side-note { position: static; margin-top: 14px; }
       .nav { grid-template-columns: repeat(5, minmax(120px, 1fr)); overflow-x: auto; }
-      .grid.cols-4, .grid.cols-3, .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid.cols-4, .grid.cols-3, .grid.cols-2, .experience-kpi-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .risk-list { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 700px) {
       .page { padding: 14px; }
       .topbar { padding: 12px 14px; }
-      .grid.cols-4, .grid.cols-3, .grid.cols-2 { grid-template-columns: 1fr; }
+      .grid.cols-4, .grid.cols-3, .grid.cols-2, .experience-kpi-groups { grid-template-columns: 1fr; }
       .mini-grid { grid-template-columns: 1fr; }
       .page-head { display: block; }
       .actions { justify-content: flex-start; margin-top: 12px; }
@@ -687,20 +836,28 @@
           <strong id="crumbTitle">运营总览</strong>
           <span>更新时间 2026-06-28 18:00</span>
         </div>
-        <div class="filters" aria-label="全局筛选">
+        <div class="filters" aria-label="全局筛选" data-global-filter-set="time-granularity-org">
           <select title="时间范围">
             <option>近 30 天</option>
+            <option>今日</option>
             <option>近 7 天</option>
             <option>本月</option>
+            <option>自定义</option>
           </select>
-          <select title="组织范围">
+          <select title="统计粒度" data-filter="time-granularity">
+            <option>天</option>
+            <option>周</option>
+            <option>月</option>
+            <option>年</option>
+          </select>
+          <select title="组织范围" data-department-examples="base-station-product-5g,besa,ngr,platform,research">
             <option>全公司</option>
-            <option>研发一部</option>
-            <option>研发二部</option>
-            <option>平台工程部</option>
+            <option>基站产品5G</option>
+            <option>基站产品besa</option>
+            <option>基站产品NGR</option>
+            <option>基站平台部</option>
+            <option>研究部</option>
           </select>
-          <input title="项目或仓库" value="全部仓库" aria-label="项目或仓库">
-          <span class="confidence">relation_confidence: high 默认</span>
         </div>
       </header>
 
@@ -747,7 +904,7 @@
             <h3>SDD 框架渗透指标</h3>
             <div class="mini-grid">
               <button class="mini info" onclick="openDrawer('SDD 用户数', '使用 SDD 框架的用户规模。')"><span class="mini-name">SDD 用户数</span><span class="mini-value">684</span><span class="mini-meta"><i class="status-dot"></i> 用户列表</span></button>
-              <button class="mini warn" onclick="openDrawer('SDD 用户占比', 'SDD 在有资格用户中的渗透程度，研发二部偏低。')"><span class="mini-name">SDD 用户占比</span><span class="mini-value">42.5%</span><span class="mini-meta"><i class="status-dot"></i> 部门对比</span></button>
+              <button class="mini warn" onclick="openDrawer('SDD 用户占比', 'SDD 在有资格用户中的渗透程度，基站产品besa偏低。')"><span class="mini-name">SDD 用户占比</span><span class="mini-value">42.5%</span><span class="mini-meta"><i class="status-dot"></i> 部门对比</span></button>
               <button class="mini info" onclick="openDrawer('SDD 人均使用次数', 'SDD 用户重复使用程度，可下钻 task 列表。')"><span class="mini-name">人均使用次数</span><span class="mini-value">4.8</span><span class="mini-meta"><i class="status-dot"></i> task 列表</span></button>
               <button class="mini info" onclick="openDrawer('SDD 人均生成代码行数', 'SDD 场景下 AI 代码产出深度。')"><span class="mini-name">人均生成代码行数</span><span class="mini-value">512</span><span class="mini-meta"><i class="status-dot"></i> 高产出 task</span></button>
             </div>
@@ -816,9 +973,11 @@
             <table>
               <thead><tr><th>部门</th><th>活跃用户数</th><th>用户占比</th><th>AI 参与 AR 占比</th><th>用户采纳率</th><th>SDD 准确率</th><th>skill 成功率</th><th>工具/MCP 成功率</th><th>待闭环问题</th></tr></thead>
               <tbody>
-                <tr class="clickable" onclick="openDrawer('研发一部部门视角', '用户体验层健康，工程能力层 SDD 准确率下降。高风险样本 12 个。')"><td>研发一部</td><td>438</td><td>76%</td><td>44%</td><td>71%</td><td><span class="tag warn">69%</span></td><td>94%</td><td>92%</td><td>8</td></tr>
-                <tr class="clickable" onclick="openDrawer('研发二部部门视角', 'AI 渗透偏低，沉默用户 94 人，建议进入用户体验分析。')"><td>研发二部</td><td>296</td><td><span class="tag risk">51%</span></td><td>31%</td><td>63%</td><td>72%</td><td>91%</td><td>89%</td><td>14</td></tr>
-                <tr class="clickable" onclick="openDrawer('平台工程部部门视角', '工具/MCP 使用规模高，但权限失败率上升。')"><td>平台工程部</td><td>318</td><td>82%</td><td>48%</td><td>75%</td><td>77%</td><td>96%</td><td><span class="tag warn">90%</span></td><td>11</td></tr>
+                <tr class="clickable" onclick="openDrawer('基站产品5G部门视角', '用户体验层健康，工程能力层 SDD 准确率下降。高风险样本 12 个。')"><td>基站产品5G</td><td>438</td><td>76%</td><td>44%</td><td>71%</td><td><span class="tag warn">69%</span></td><td>94%</td><td>92%</td><td>8</td></tr>
+                <tr class="clickable" onclick="openDrawer('基站产品besa部门视角', 'AI 渗透偏低，沉默用户 94 人，建议进入用户体验分析。')"><td>基站产品besa</td><td>296</td><td><span class="tag risk">51%</span></td><td>31%</td><td>63%</td><td>72%</td><td>91%</td><td>89%</td><td>14</td></tr>
+                <tr class="clickable" onclick="openDrawer('基站产品NGR部门视角', 'MR AI 实现占比提升明显，建议复制其交付实践。')"><td>基站产品NGR</td><td>354</td><td>68%</td><td>41%</td><td>69%</td><td>74%</td><td>93%</td><td>91%</td><td>9</td></tr>
+                <tr class="clickable" onclick="openDrawer('基站平台部部门视角', '工具/MCP 使用规模高，但权限失败率上升。')"><td>基站平台部</td><td>318</td><td>82%</td><td>48%</td><td>75%</td><td>77%</td><td>96%</td><td><span class="tag warn">90%</span></td><td>11</td></tr>
+                <tr class="clickable" onclick="openDrawer('研究部部门视角', '高频探索 session 多，建议关注高 token 消耗和首次验证通过率。')"><td>研究部</td><td>226</td><td>59%</td><td>36%</td><td>66%</td><td>70%</td><td>92%</td><td>88%</td><td>7</td></tr>
               </tbody>
             </table>
           </div>
@@ -827,8 +986,8 @@
         <section class="section" data-overview-section="ops-risk">
           <div class="section-title"><h3>综合运营风险提醒区</h3><span class="hint">所有风险都能下钻到 session 或问题闭环</span></div>
           <div class="risk-list">
-            <button class="risk-card high" onclick="showPage('sessions')"><strong>SDD 准确率下降</strong><p>研发一部首次验证通过率 7 日下降 9 个百分点，失败集中在测试验证阶段。</p><span class="tag risk">进入 Session 诊断</span></button>
-            <button class="risk-card" onclick="showPage('experience')"><strong>低活跃部门</strong><p>研发二部 AI coding 活跃用户占比 51%，沉默用户 94 人。</p><span class="tag warn">查看沉默用户</span></button>
+            <button class="risk-card high" onclick="showPage('sessions')"><strong>SDD 准确率下降</strong><p>基站产品5G首次验证通过率 7 日下降 9 个百分点，失败集中在测试验证阶段。</p><span class="tag risk">进入 Session 诊断</span></button>
+            <button class="risk-card" data-risk-action="human-intervention-session-analysis" onclick="showPage('experience'); showTab('experienceTabs','sdd-experience')"><strong>人工介入次数上升</strong><p>基站产品besa 与研究部高人工介入 session 增多，建议分析原因并进入异常 session 列表。</p><span class="tag warn">分析 session 原因</span></button>
             <button class="risk-card" onclick="showPage('issues')"><strong>问题超期未闭环</strong><p>工具权限类问题 6 个超期，影响 3 个仓库的验证链路。</p><span class="tag warn">查看问题闭环</span></button>
           </div>
         </section>
@@ -847,37 +1006,74 @@
           <button class="tab" data-tab="sdd-adoption" onclick="showTab('experienceTabs','sdd-adoption')">SDD 框架渗透指标</button>
           <button class="tab" data-tab="sdd-experience" onclick="showTab('experienceTabs','sdd-experience')">SDD 会话体验指标</button>
         </div>
-        <div class="grid cols-4">
-          <article class="section"><div class="metric-row"><div><strong>AI 入库需求占比</strong><p>AR linked_mr_AI_RATIO > 0</p></div><div class="metric-number">38.6%</div></div></article>
-          <article class="section"><div class="metric-row"><div><strong>活跃用户数</strong><p>distinct user_id where session_start</p></div><div class="metric-number">1,284</div></div></article>
-          <article class="section"><div class="metric-row"><div><strong>编码用户数</strong><p>AI 生成 MR 中代码的用户</p></div><div class="metric-number">742</div></div></article>
-          <article class="section"><div class="metric-row"><div><strong>编码用户AI渗透率</strong><p>编码用户 / 提交 MR 用户</p></div><div class="metric-number">46.8%</div></div></article>
-          <article class="section"><div class="metric-row"><div><strong>SDD 用户占比</strong><p>SDD 用户 / 有资格用户</p></div><div class="metric-number">42.5%</div></div></article>
-          <article class="section"><div class="metric-row"><div><strong>人工介入次数</strong><p>confirm / interrupt / edit</p></div><div class="metric-number">2,918</div></div></article>
+        <div class="experience-kpi-groups" data-experience-kpi-display="grouped-by-metric-class">
+          <section class="kpi-group">
+            <h3 class="kpi-group-title">交付结果指标</h3>
+            <div class="metric-row"><div><strong>AI 入库需求占比</strong><p>AR linked_mr_AI_RATIO > 0</p></div><div class="metric-number">38.6%</div></div>
+            <div class="metric-row"><div><strong>AI 主导 AR 占比</strong><p>linked_mr_AI_RATIO >= 70%</p></div><div class="metric-number">16.8%</div></div>
+            <div class="metric-row"><div><strong>MR AI 实现占比</strong><p>high confidence 关联 session</p></div><div class="metric-number">42.1%</div></div>
+          </section>
+          <section class="kpi-group">
+            <h3 class="kpi-group-title">AI 渗透指标</h3>
+            <div class="metric-row"><div><strong>活跃用户数</strong><p>distinct user_id where session_start</p></div><div class="metric-number">1,284</div></div>
+            <div class="metric-row"><div><strong>编码用户数</strong><p>AI 生成 MR 中代码的用户</p></div><div class="metric-number">742</div></div>
+            <div class="metric-row"><div><strong>编码用户AI渗透率</strong><p>编码用户 / 提交 MR 用户</p></div><div class="metric-number">46.8%</div></div>
+          </section>
+          <section class="kpi-group">
+            <h3 class="kpi-group-title">SDD 框架渗透指标</h3>
+            <div class="metric-row"><div><strong>SDD 用户数</strong><p>task_type=sdd</p></div><div class="metric-number">684</div></div>
+            <div class="metric-row"><div><strong>SDD 用户占比</strong><p>SDD 用户 / 有资格用户</p></div><div class="metric-number">42.5%</div></div>
+          </section>
+          <section class="kpi-group">
+            <h3 class="kpi-group-title">SDD 会话体验指标</h3>
+            <div class="metric-row"><div><strong>平均 session 时长</strong><p>P50 / P90</p></div><div class="metric-number">42m / 79m</div></div>
+            <div class="metric-row"><div><strong>人工介入次数</strong><p>confirm / interrupt / edit</p></div><div class="metric-number">2,918</div></div>
+          </section>
         </div>
-        <section class="section tab-panel active" data-panel="result">
+        <section class="section tab-panel active" data-panel="result" data-tab-metric-style="compact-separated">
           <div class="section-title"><h3>AI 在业务上交付结果指标</h3><span class="hint">默认下钻 AR/MR/session</span></div>
-          <div class="grid cols-2"><div class="trend"></div><div><div class="metric-row"><div><strong>AI 主导 AR 占比</strong><p>linked_mr_AI_RATIO >= 70%</p></div><div class="metric-number">16.8%</div></div><div class="metric-row"><div><strong>MR AI 实现占比</strong><p>high confidence 关联 session</p></div><div class="metric-number">42.1%</div></div></div></div>
-          <div class="section-title" style="margin-top:16px"><h3>子部门使用AI交付的情况(AR与MR)</h3><span class="hint">按子部门对比 AR 与 MR 的 AI 参与情况</span></div>
-          <div class="table-wrap" data-experience-module="subdept-delivery"><table><thead><tr><th>子部门</th><th>AI 入库需求占比</th><th>AI 主导 AR 占比</th><th>MR AI 实现占比</th><th>关联 session</th><th>风险</th></tr></thead><tbody><tr class="clickable" onclick="openDrawer('研发一部交付下钻', '展示该子部门 AR/MR 与关联 session。')"><td>研发一部 / 订单组</td><td>44%</td><td>19%</td><td>47%</td><td>128</td><td><span class="tag ok">健康</span></td></tr><tr class="clickable" onclick="openDrawer('研发二部交付下钻', 'AI 参与 AR 占比下降，建议查看沉默用户与 session。')"><td>研发二部 / 支付组</td><td>29%</td><td>11%</td><td>33%</td><td>64</td><td><span class="tag warn">偏低</span></td></tr></tbody></table></div>
-          <div class="grid cols-2" style="margin-top:14px">
-            <div class="table-wrap" data-experience-module="ar-detail"><table><thead><tr><th>AR ID</th><th>需求/仓库</th><th>AI 参与比例</th><th>AI 主导</th><th>关联 MR</th><th>关联 session</th><th>relation_confidence</th></tr></thead><tbody><tr class="clickable" onclick="showPage('sessions')"><td>AR-8841</td><td>订单状态同步 / order-service</td><td>78%</td><td><span class="tag ok">是</span></td><td>MR-1928</td><td>S-240628-0182</td><td>high</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>AR-8832</td><td>支付回调重试 / pay-core</td><td>42%</td><td><span class="tag neutral">否</span></td><td>MR-1907</td><td>S-240628-0207</td><td>high</td></tr></tbody></table></div>
-            <div class="table-wrap" data-experience-module="mr-detail"><table><thead><tr><th>MR ID</th><th>仓库</th><th>AI 参与比例</th><th>关联 task</th><th>关联 session</th><th>状态</th></tr></thead><tbody><tr class="clickable" onclick="showPage('sessions')"><td>MR-1928</td><td>order-service</td><td>78%</td><td>T-88421</td><td>S-240628-0182</td><td><span class="tag ok">merged</span></td></tr><tr class="clickable" onclick="showPage('sessions')"><td>MR-1907</td><td>pay-core</td><td>42%</td><td>T-88492</td><td>S-240628-0207</td><td><span class="tag warn">review</span></td></tr></tbody></table></div>
+          <div class="chart-single-row" data-chart-row="ai-led-ar-full-row">
+            <div class="combo-chart" data-chart="ai-led-ar-daily-bars-ratio-line" aria-label="AI 主导 AR 柱状折线混合图">
+              <h4 class="chart-heading">AI 主导 AR 占比趋势</h4>
+              <div class="combo-chart-title"><span>每日使用 AI 交付 AR 数</span><span>折线：交付 AR 比例</span></div>
+              <div class="combo-plot" data-chart-axis="clear-values">
+                <div class="combo-y-axis"><span>80 AR</span><span>60</span><span>40</span><span>20</span><span>0</span></div>
+                <div class="combo-bars">
+                  <span class="combo-bar"><em>42</em><i style="height:48%"></i>06/22</span>
+                  <span class="combo-bar"><em>47</em><i style="height:54%"></i>06/23</span>
+                  <span class="combo-bar"><em>36</em><i style="height:42%"></i>06/24</span>
+                  <span class="combo-bar"><em>58</em><i style="height:66%"></i>06/25</span>
+                  <span class="combo-bar"><em>51</em><i style="height:58%"></i>06/26</span>
+                  <span class="combo-bar"><em>65</em><i style="height:74%"></i>06/27</span>
+                  <span class="combo-bar"><em>61</em><i style="height:69%"></i>06/28</span>
+                </div>
+              </div>
+            </div>
           </div>
+          <div class="grid cols-2">
+            <div class="metric-row compact"><div><strong>AI 主导 AR 占比</strong><p>周期内每日使用 AI 交付 AR 数 / 交付 AR 总数</p></div><div class="metric-number">16.8%</div></div>
+            <div class="metric-row compact"><div><strong>MR AI 实现占比</strong><p>high confidence 关联 session</p></div><div class="metric-number">42.1%</div></div>
+          </div>
+          <div class="section-title" style="margin-top:16px"><h3>子部门使用AI交付的情况(AR与MR)</h3><span class="hint">按子部门对比 AR 与 MR 的 AI 参与情况</span></div>
+          <div class="table-wrap" data-experience-module="subdept-delivery"><table><thead><tr><th>子部门</th><th>AI 入库需求占比</th><th>AI 主导 AR 占比</th><th>MR AI 实现占比</th><th>关联 session</th><th>风险</th></tr></thead><tbody><tr class="clickable" onclick="openDrawer('基站产品5G交付下钻', '展示该子部门 AR/MR 与关联 session。')"><td>基站产品5G / 无线接入组</td><td>44%</td><td>19%</td><td>47%</td><td>128</td><td><span class="tag ok">健康</span></td></tr><tr class="clickable" onclick="openDrawer('基站产品besa交付下钻', 'AI 参与 AR 占比下降，建议查看沉默用户与 session。')"><td>基站产品besa / 协议组</td><td>29%</td><td>11%</td><td>33%</td><td>64</td><td><span class="tag warn">偏低</span></td></tr></tbody></table></div>
+          <div class="section-title full-row-detail" data-detail-layout="ar-full-row"><h3>AR详情列表</h3><span class="hint">关联 MR，支持跳转到 session，占据一整行</span></div>
+          <div class="table-wrap" data-experience-module="ar-detail" data-ar-detail-count="8"><table><thead><tr><th>AR ID</th><th>需求/仓库</th><th>AI 参与比例</th><th>AI 主导</th><th>关联 MR</th><th>关联 session</th><th>relation_confidence</th></tr></thead><tbody><tr class="clickable" onclick="showPage('sessions')"><td>AR-8841</td><td>基站状态同步 / ran-service</td><td>78%</td><td><span class="tag ok">是</span></td><td>MR-1928</td><td>S-240628-0182</td><td>high</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>AR-8832</td><td>besa 回调重试 / besa-core</td><td>42%</td><td><span class="tag neutral">否</span></td><td>MR-1907</td><td>S-240628-0207</td><td>high</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>AR-8829</td><td>NGR 告警收敛 / ngr-alarm</td><td>64%</td><td><span class="tag warn">部分</span></td><td>MR-1886</td><td>S-240628-0214</td><td>high</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>AR-8817</td><td>平台权限策略 / platform-auth</td><td>31%</td><td><span class="tag neutral">否</span></td><td>MR-1863</td><td>S-240628-0231</td><td>medium</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>AR-8804</td><td>研究特性开关 / research-lab</td><td>82%</td><td><span class="tag ok">是</span></td><td>MR-1842</td><td>S-240628-0248</td><td>high</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>AR-8796</td><td>5G 参数校验 / ran-config</td><td>55%</td><td><span class="tag warn">部分</span></td><td>MR-1838</td><td>S-240628-0260</td><td>high</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>AR-8789</td><td>besa 性能采样 / besa-metric</td><td>24%</td><td><span class="tag neutral">否</span></td><td>MR-1821</td><td>S-240628-0275</td><td>medium</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>AR-8775</td><td>NGR 回归用例 / ngr-test</td><td>73%</td><td><span class="tag ok">是</span></td><td>MR-1809</td><td>S-240628-0289</td><td>high</td></tr></tbody></table></div>
+          <div class="section-title full-row-detail" data-detail-layout="mr-full-row"><h3>MR详情列表</h3><span class="hint">支持跳转到 session，占据一整行</span></div>
+          <div class="table-wrap" data-experience-module="mr-detail"><table><thead><tr><th>MR ID</th><th>仓库</th><th>AI 参与比例</th><th>关联 task</th><th>关联 session</th><th>状态</th></tr></thead><tbody><tr class="clickable" onclick="showPage('sessions')"><td>MR-1928</td><td>ran-service</td><td>78%</td><td>T-88421</td><td>S-240628-0182</td><td><span class="tag ok">merged</span></td></tr><tr class="clickable" onclick="showPage('sessions')"><td>MR-1907</td><td>besa-core</td><td>42%</td><td>T-88492</td><td>S-240628-0207</td><td><span class="tag warn">review</span></td></tr></tbody></table></div>
         </section>
-        <section class="section tab-panel" data-panel="ai-adoption">
+        <section class="section tab-panel" data-panel="ai-adoption" data-tab-metric-style="compact-separated">
           <div class="section-title"><h3>AI 渗透指标</h3><span class="hint">活跃、沉默、频率、token、代码行</span></div>
           <div class="grid cols-4"><div class="metric-row"><div><strong>编码用户数</strong><p>使用 AI 生成 MR 中代码的用户数</p></div><div class="metric-number">742</div></div><div class="metric-row"><div><strong>编码用户AI渗透率</strong><p>编码用户 / 提交 MR 用户</p></div><div class="metric-number">46.8%</div></div><div class="metric-row"><div><strong>人均 token 消耗</strong><p>sum(total_tokens) / active_user</p></div><div class="metric-number">91k</div></div><div class="metric-row"><div><strong>人均生成代码行数</strong><p>sum(ai_generated_lines) / active_user</p></div><div class="metric-number">428</div></div></div>
-          <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>用户分层</th><th>人数</th><th>编码用户</th><th>AI 渗透率</th><th>session 数</th><th>token</th><th>SDD 使用次数</th><th>问题 session 数</th><th>动作</th></tr></thead><tbody><tr><td>高频高产出</td><td>218</td><td>196</td><td>71%</td><td>15.2</td><td>124k</td><td>6.8</td><td>8</td><td><button class="btn" onclick="openDrawer('高频高产出用户', '展示用户列表、关联 session 和 MR/AR。')">打开</button></td></tr><tr><td>高消耗用户</td><td>73</td><td>41</td><td>38%</td><td>9.8</td><td>211k</td><td>3.1</td><td>19</td><td><button class="btn" onclick="showPage('sessions')">看 session</button></td></tr><tr><td>沉默用户</td><td>326</td><td>0</td><td>0%</td><td>0</td><td>0</td><td>0</td><td>0</td><td><button class="btn" onclick="openDrawer('沉默用户运营', '支持按部门、项目和角色筛选并导出脱敏名单。')">运营</button></td></tr></tbody></table></div>
+          <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>用户分层</th><th>人数</th><th>编码用户</th><th>AI 渗透率</th><th>session 数</th><th>token</th><th>SDD 使用次数</th><th>问题 session 数</th><th>动作</th></tr></thead><tbody><tr><td>高频高产出</td><td>218</td><td>196</td><td>71%</td><td>15.2</td><td>124k</td><td>6.8</td><td>8</td><td><button class="btn" onclick="openDrawer('高频高产出用户', '展示用户列表、关联 session 和 MR/AR。')">打开</button></td></tr><tr><td>高消耗用户</td><td>73</td><td>41</td><td>38%</td><td>9.8</td><td>211k</td><td>3.1</td><td>19</td><td><button class="btn" onclick="openDrawer('高消耗用户列表', '按 token、session 时长、低采纳率和失败 session 数排序，支持进入用户详情。')">用户列表</button></td></tr><tr><td>沉默用户</td><td>326</td><td>0</td><td>0%</td><td>0</td><td>0</td><td>0</td><td>0</td><td><button class="btn" onclick="openDrawer('沉默用户运营', '支持按部门、项目和角色筛选并导出脱敏名单。')">运营</button></td></tr></tbody></table></div>
         </section>
-        <section class="section tab-panel" data-panel="sdd-adoption">
+        <section class="section tab-panel" data-panel="sdd-adoption" data-tab-metric-style="compact-separated">
           <div class="section-title"><h3>SDD 框架渗透指标</h3><span class="hint">用户数、占比、人均使用次数、生成行数</span></div>
           <div class="grid cols-3"><div class="metric-row"><div><strong>SDD 用户数</strong><p>task_type=sdd</p></div><div class="metric-number">684</div></div><div class="metric-row"><div><strong>人均使用次数</strong><p>SDD task / SDD 用户</p></div><div class="metric-number">4.8</div></div><div class="metric-row"><div><strong>SDD 人均生成代码行数</strong><p>sum(ai_generated_lines)</p></div><div class="metric-number">512</div></div></div>
         </section>
-        <section class="section tab-panel" data-panel="sdd-experience">
-          <div class="section-title"><h3>SDD 会话体验指标</h3><span class="hint">高耗时和高人工介入 session 可下钻</span></div>
+        <section class="section tab-panel" data-panel="sdd-experience" data-tab-metric-style="compact-separated">
+          <div class="section-title"><h3>SDD 会话体验指标</h3><span class="hint">异常 session 列表覆盖高耗时、高人工介入、验证失败、工具阻塞等类型</span></div>
           <div class="grid cols-4" data-experience-module="sdd-experience-health"><div class="metric-row"><div><strong>平均 session 时长</strong><p>P50 / P90</p></div><div class="metric-number">42m / 79m</div></div><div class="metric-row"><div><strong>首 token 延迟</strong><p>first_token_latency</p></div><div class="metric-number">18s</div></div><div class="metric-row"><div><strong>首次验证通过率</strong><p>first_validation_passed</p></div><div class="metric-number">68%</div></div><div class="metric-row"><div><strong>人工修改率</strong><p>human_modified_after_ai_lines</p></div><div class="metric-number">35%</div></div><div class="metric-row"><div><strong>用户采纳率</strong><p>accepted / generated</p></div><div class="metric-number">71%</div></div><div class="metric-row"><div><strong>拒绝率</strong><p>reject / generated</p></div><div class="metric-number">9%</div></div><div class="metric-row"><div><strong>打断率</strong><p>interrupt / session</p></div><div class="metric-number">12%</div></div><div class="metric-row"><div><strong>模型调用耗时</strong><p>P90 model duration</p></div><div class="metric-number">21s</div></div></div>
-          <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>session</th><th>部门</th><th>总时长</th><th>P90 阶段</th><th>人工介入</th><th>问题类型</th><th>瓶颈</th><th>动作</th></tr></thead><tbody><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0182</td><td>研发一部</td><td>78m</td><td>validation</td><td>11</td><td>测试验证失败</td><td><span class="tag risk">validation</span></td><td>诊断</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0207</td><td>平台工程部</td><td>66m</td><td>tool</td><td>8</td><td>工具/权限问题</td><td><span class="tag warn">tool</span></td><td>诊断</td></tr></tbody></table></div>
+          <div class="table-wrap" style="margin-top:14px" data-session-list="10-anomaly-sessions"><table><thead><tr><th>session</th><th>部门</th><th>总时长</th><th>P90 阶段</th><th>人工介入</th><th>体验问题</th><th>瓶颈</th><th>动作</th></tr></thead><tbody><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0182</td><td>基站产品5G</td><td>78m</td><td>validation</td><td>11</td><td>测试验证失败</td><td><span class="tag risk">validation</span></td><td>诊断</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0207</td><td>基站平台部</td><td>66m</td><td>tool</td><td>8</td><td>工具/权限问题</td><td><span class="tag warn">tool</span></td><td>诊断</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0214</td><td>研究部</td><td>92m</td><td>plan</td><td>14</td><td>高人工介入</td><td><span class="tag risk">plan</span></td><td>诊断</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0231</td><td>基站产品NGR</td><td>84m</td><td>model</td><td>6</td><td>首 token 延迟高</td><td><span class="tag warn">model</span></td><td>诊断</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0248</td><td>基站产品besa</td><td>57m</td><td>apply</td><td>9</td><td>补丁应用失败</td><td><span class="tag warn">apply</span></td><td>诊断</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0260</td><td>基站平台部</td><td>73m</td><td>mcp</td><td>5</td><td>MCP 超时</td><td><span class="tag warn">mcp</span></td><td>诊断</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0275</td><td>基站产品5G</td><td>69m</td><td>review</td><td>12</td><td>拒绝率高</td><td><span class="tag risk">review</span></td><td>诊断</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0289</td><td>研究部</td><td>88m</td><td>edit</td><td>16</td><td>人工修改率高</td><td><span class="tag risk">edit</span></td><td>诊断</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0304</td><td>基站产品NGR</td><td>61m</td><td>test</td><td>7</td><td>验证反复失败</td><td><span class="tag warn">test</span></td><td>诊断</td></tr><tr class="clickable" onclick="showPage('sessions')"><td>S-240628-0318</td><td>基站产品besa</td><td>95m</td><td>session</td><td>13</td><td>高耗时会话</td><td><span class="tag risk">session</span></td><td>诊断</td></tr></tbody></table></div>
         </section>
       </section>
 
@@ -936,10 +1132,10 @@
         </div>
         <section class="section">
           <div class="section-title"><h3>Session 列表</h3><span class="hint">筛选：时间、用户、部门、task_type、失败原因、是否已有闭环</span></div>
-          <div class="table-wrap"><table><thead><tr><th>session_id</th><th>task_id</th><th>用户</th><th>部门</th><th>工具</th><th>模型</th><th>仓库</th><th>总时长</th><th>token</th><th>验证结果</th><th>主要瓶颈</th><th>outcome</th></tr></thead><tbody><tr class="clickable" onclick="openDrawer('S-240628-0182', '主要瓶颈 validation。测试失败 3 次，人工修改率 35%，relation_confidence=high。')"><td>S-240628-0182</td><td>T-88421</td><td>u***82</td><td>研发一部</td><td>code-agent-cli</td><td>gpt-5-codex</td><td>order-service</td><td>78m</td><td>188k</td><td><span class="tag risk">failed</span></td><td>validation</td><td>patch_created</td></tr><tr class="clickable" onclick="openDrawer('S-240628-0207', '主要瓶颈 tool。权限审批等待 16m，MCP 超时 2 次。')"><td>S-240628-0207</td><td>T-88492</td><td>u***17</td><td>平台工程部</td><td>opencode</td><td>gpt-5-codex</td><td>data-hub</td><td>66m</td><td>142k</td><td><span class="tag warn">not_run</span></td><td>tool</td><td>no_change</td></tr></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>session_id</th><th>task_id</th><th>用户</th><th>部门</th><th>工具</th><th>模型</th><th>仓库</th><th>总时长</th><th>token</th><th>验证结果</th><th>主要瓶颈</th><th>outcome</th></tr></thead><tbody><tr class="clickable" onclick="openDrawer('S-240628-0182', '主要瓶颈 validation。测试失败 3 次，人工修改率 35%，relation_confidence=high。')"><td>S-240628-0182</td><td>T-88421</td><td>u***82</td><td>基站产品5G</td><td>code-agent-cli</td><td>gpt-5-codex</td><td>ran-service</td><td>78m</td><td>188k</td><td><span class="tag risk">failed</span></td><td>validation</td><td>patch_created</td></tr><tr class="clickable" onclick="openDrawer('S-240628-0207', '主要瓶颈 tool。权限审批等待 16m，MCP 超时 2 次。')"><td>S-240628-0207</td><td>T-88492</td><td>u***17</td><td>基站平台部</td><td>opencode</td><td>gpt-5-codex</td><td>platform-hub</td><td>66m</td><td>142k</td><td><span class="tag warn">not_run</span></td><td>tool</td><td>no_change</td></tr></tbody></table></div>
         </section>
         <div class="grid cols-2">
-          <section class="section">
+          <section class="section compact-metrics" data-session-metric-style="compact-separated">
             <div class="section-title"><h3>体验概览</h3><span class="tag risk">validation 瓶颈</span></div>
             <div class="grid cols-2"><div class="metric-row"><div><strong>总时长</strong><p>session duration</p></div><div class="metric-number">78m</div></div><div class="metric-row"><div><strong>首响时长</strong><p>first response</p></div><div class="metric-number">18s</div></div><div class="metric-row"><div><strong>工具调用数</strong><p>tool_call_count</p></div><div class="metric-number">64</div></div><div class="metric-row"><div><strong>人工修改率</strong><p>human_modified_after_ai_lines</p></div><div class="metric-number">35%</div></div></div>
           </section>
@@ -951,7 +1147,7 @@
         <section class="section">
           <div class="section-title"><h3>过程时间线</h3><span class="hint">点击失败事件打开失败详情</span></div>
           <div class="timeline">
-            <div class="event"><span class="event-time">10:12</span><div><strong>用户输入</strong><p>需求摘要：补齐订单状态同步逻辑，要求兼容历史事件。</p></div><span class="tag neutral">prompt 摘要</span></div>
+            <div class="event"><span class="event-time">10:12</span><div><strong>用户输入</strong><p>需求摘要：补齐基站状态同步逻辑，要求兼容历史事件。</p></div><span class="tag neutral">prompt 摘要</span></div>
             <div class="event"><span class="event-time">10:15</span><div><strong>AI plan</strong><p>覆盖数据模型、服务实现、单测、回滚风险，plan 质量评分 82。</p></div><span class="tag ok">plan</span></div>
             <div class="event"><span class="event-time">10:29</span><div><strong>skill 调用</strong><p>sdd-plan-reviewer v2.1.0，耗时 9.4s，结果 success。</p></div><span class="tag ok">skill</span></div>
             <div class="event"><span class="event-time">10:48</span><div><strong>验证运行</strong><p>npm_test 首次失败，failed_count=6，error_code=test_failed。</p></div><button class="btn" onclick="openDrawer('验证失败详情', '默认不展示命令输出，仅展示命令类别、退出码、错误类型和耗时。')">详情</button></div>
@@ -967,13 +1163,13 @@
             <p>体现问题发现、分派、处理、验证和改进效果，避免平台只停留在发现问题。</p>
           </div>
         </div>
-        <div class="grid cols-4">
+        <div class="grid cols-4 compact-metrics" data-issue-kpi-style="compact-separated">
           <article class="section"><div class="metric-row"><div><strong>发现问题数</strong><p>当前周期新增</p></div><div class="metric-number">86</div></div></article>
           <article class="section"><div class="metric-row"><div><strong>待处理问题数</strong><p>open/in_progress</p></div><div class="metric-number">31</div></div></article>
           <article class="section"><div class="metric-row"><div><strong>闭环率</strong><p>closed / total</p></div><div class="metric-number">64%</div></div></article>
           <article class="section"><div class="metric-row"><div><strong>平均闭环时长</strong><p>close_time - create_time</p></div><div class="metric-number">4.8d</div></div></article>
         </div>
-        <section class="section">
+        <section class="section compact-metrics" data-issue-category-style="compact-separated">
           <div class="section-title"><h3>问题分类分布</h3><span class="hint">上下文、SDD plan、skill、Subagent、MCP、工具、测试、模型质量、交付归因</span></div>
           <div class="grid cols-3">
             <div class="metric-row"><div><strong>测试验证失败</strong><p>compile/test/lint/build 失败</p></div><div class="metric-number">26</div></div>
@@ -983,7 +1179,7 @@
         </section>
         <section class="section">
           <div class="section-title"><h3>问题列表</h3><span class="hint">点击问题查看详情和改进效果</span></div>
-          <div class="table-wrap"><table><thead><tr><th>问题 ID</th><th>标题</th><th>分类</th><th>来源</th><th>来源对象</th><th>影响用户数</th><th>严重级别</th><th>负责人</th><th>状态</th><th>期望解决时间</th></tr></thead><tbody id="issueRows"><tr class="clickable" onclick="openDrawer('ISS-1024 详情', '来源 session S-240628-0182。关闭前 7 天 SDD 首次验证通过率 62%，关闭后目标 74%。')"><td>ISS-1024</td><td>SDD 首次验证测试样例不足</td><td>测试验证失败</td><td>session_diagnosis</td><td>S-240628-0182</td><td>42</td><td><span class="tag risk">P1</span></td><td>skill-owner-a</td><td><span class="tag warn">in_progress</span></td><td>2026-07-03</td></tr><tr class="clickable" onclick="openDrawer('ISS-1018 详情', '工具权限审批导致验证阻塞，影响平台工程部 3 个仓库。')"><td>ISS-1018</td><td>npm_test 权限审批等待过长</td><td>工具/权限问题</td><td>metric_alert</td><td>tool:npm_test</td><td>31</td><td><span class="tag warn">P2</span></td><td>tool-owner-b</td><td><span class="tag info">fixed</span></td><td>2026-06-30</td></tr></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>问题 ID</th><th>标题</th><th>分类</th><th>来源</th><th>来源对象</th><th>影响用户数</th><th>严重级别</th><th>负责人</th><th>状态</th><th>期望解决时间</th></tr></thead><tbody id="issueRows"><tr class="clickable" onclick="openDrawer('ISS-1024 详情', '来源 session S-240628-0182。关闭前 7 天 SDD 首次验证通过率 62%，关闭后目标 74%。')"><td>ISS-1024</td><td>SDD 首次验证测试样例不足</td><td>测试验证失败</td><td>session_diagnosis</td><td>S-240628-0182</td><td>42</td><td><span class="tag risk">P1</span></td><td>skill-owner-a</td><td><span class="tag warn">in_progress</span></td><td>2026-07-03</td></tr><tr class="clickable" onclick="openDrawer('ISS-1018 详情', '工具权限审批导致验证阻塞，影响基站平台部 3 个仓库。')"><td>ISS-1018</td><td>npm_test 权限审批等待过长</td><td>工具/权限问题</td><td>metric_alert</td><td>tool:npm_test</td><td>31</td><td><span class="tag warn">P2</span></td><td>tool-owner-b</td><td><span class="tag info">fixed</span></td><td>2026-06-30</td></tr></tbody></table></div>
         </section>
         <section class="section">
           <div class="section-title"><h3>问题状态流</h3><span class="hint">关闭前必须完成指标对比、样本复验、用户确认或数据质量恢复之一</span></div>
@@ -991,7 +1187,7 @@
         </section>
         <section class="section">
           <div class="section-title"><h3>改进效果验证</h3><span class="hint">示例：指标对比 + 样本复验</span></div>
-          <div class="grid cols-3"><div class="metric-row"><div><strong>关闭前 7 天</strong><p>SDD 首次验证通过率</p></div><div class="metric-number">62%</div></div><div class="metric-row"><div><strong>关闭后 7 天</strong><p>SDD 首次验证通过率</p></div><div class="metric-number">74%</div></div><div class="metric-row"><div><strong>提升</strong><p>A 部门、3 仓库、42 task</p></div><div class="metric-number">+12pp</div></div></div>
+          <div class="grid cols-3"><div class="metric-row"><div><strong>关闭前 7 天</strong><p>SDD 首次验证通过率</p></div><div class="metric-number">62%</div></div><div class="metric-row"><div><strong>关闭后 7 天</strong><p>SDD 首次验证通过率</p></div><div class="metric-number">74%</div></div><div class="metric-row"><div><strong>提升</strong><p>基站产品5G、3 仓库、42 task</p></div><div class="metric-number">+12pp</div></div></div>
         </section>
       </section>
     </main>
